@@ -4,9 +4,11 @@ import time
 import json
 import requests
 from kafka import KafkaProducer
+import os
 
 #Define variables for API
-API_KEY="dc8qiuhr01qvnvjijda0dc8qiuhr01qvnvjijdag"
+
+API_KEY = os.getenv("FINNHUB_API_KEY")
 BASE_URL = "https://finnhub.io/api/v1/quote"
 SYMBOLS = ["AAPL", "MSFT", "TSLA", "GOOGL", "AMZN"]
 

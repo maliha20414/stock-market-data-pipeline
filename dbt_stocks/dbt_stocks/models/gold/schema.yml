@@ -1,0 +1,45 @@
+
+version: 2
+
+models:
+  - name: dim_stock
+    columns:
+      - name: stock_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: symbol
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_date
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_daily_stock
+    columns:
+      - name: stock_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_stock')
+                field: stock_key
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key

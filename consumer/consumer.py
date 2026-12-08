@@ -3,13 +3,14 @@ import json
 import boto3
 import time
 from kafka import KafkaConsumer
+import os
 
 #Minio Connection
 s3 = boto3.client(
     "s3",
     endpoint_url="http://localhost:9002",
-    aws_access_key_id="admin",
-    aws_secret_access_key="password123"
+    aws_access_key_id = os.getenv("MINIO_ACCESS_KEY"),
+    aws_secret_access_key = os.getenv("MINIO_SECRET_KEY")
 )
 
 bucket_name = "bronze-transactions"
